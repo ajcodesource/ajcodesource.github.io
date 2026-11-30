@@ -1,0 +1,49 @@
+/* Structural / responsive rules only — colors and fonts stay inline in index.html */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Centered reading column on wide screens, side gutters on phones */
+body {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 8px 1rem;
+    overflow-wrap: break-word;
+}
+
+/* Same 2rem on desktop, scales down on narrow screens */
+h1 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+}
+
+
+
+
+/* Images never overflow; aspect ratio comes from width/height attributes */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Bigger tap targets for the profile links on touch devices */
+@media (pointer: coarse) {
+    section>span>a {
+        display: inline-block;
+        padding: 0.5rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    ul {
+        padding-left: 1.25rem;
+        list-style: none;
+    }
+}
